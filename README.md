@@ -64,4 +64,4 @@ Server console: `gameboyscores` lists the tables and who is behind each name, `g
 
 ## Credits and license
 
-See [LICENSE](LICENSE). Jump and score sounds in Philip Runs come from Chromium (BSD license). Fredoka and Rubik fonts are under the SIL Open Font License. Music and effects were generated with ElevenLabs.
+See [LICENSE](LICENSE). In Philip Runs the jump and 100-point sounds come from Chromium (BSD license), the other sounds and music were made with ElevenLabs. Fredoka and Rubik fonts are under the SIL Open Font License.
