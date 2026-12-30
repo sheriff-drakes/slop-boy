@@ -186,10 +186,9 @@ body.hidden>#show.on{display:block!important}
 
 /* the full site: on the bar, while a game loads, and as an address in the corner */
 #site{background:#ffffff14;color:var(--lime)}#site:hover{background:var(--lime)!important;color:var(--ink)}#site svg{width:17px;height:17px}
-#site[hidden],#wait-site[hidden],#tip-site[hidden]{display:none!important}
+#site[hidden],#wait-site[hidden]{display:none!important}
 #wait-site{position:absolute!important;bottom:34px;display:flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:12px;background:#ffffff14;font-size:17px;font-weight:600}
 #wait-site b{color:var(--lime);font-weight:700}#wait-site:hover{background:#ffffff2b}
-#tip-site{position:absolute;bottom:calc(100% + 6px);inset-inline-end:0;height:28px;padding:0 10px;display:flex;align-items:center;border-radius:9px;background:var(--lime);color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
 @media(max-width:1500px){#site span{display:none}}
 
 /* two shelves: the SLOP games first, the retro games on their own */
@@ -203,3 +202,7 @@ body.small #shelves button{height:calc(var(--u)*1.2);padding:0 calc(var(--u)*.42
 #record.on{transform:translate(-50%,0);opacity:1}[dir=rtl] #record{padding:10px 10px 10px 24px}
 #record i{width:112px;height:70px;border-radius:11px;background:center/cover}#record span{display:flex;flex-direction:column;line-height:1.2}
 #record b{font-size:16px;color:var(--lime);font-weight:700}#record em{font-style:normal;font-size:25px;font-weight:700;white-space:nowrap}#record u{text-decoration:none;font-size:16px;color:var(--muted)}
+/* a little mouse in the hints: the wheel chooses, the left button plays */
+#tips kbd.mouse{position:relative;width:15px;height:20px;padding:0;border-radius:8px;box-sizing:border-box}
+#tips kbd.mouse::before{content:"";position:absolute;left:50%;top:3px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor}
+#tips kbd.mouse.click::before{left:2px;top:2px;width:4px;height:6px;margin:0;border-radius:4px 1px 1px 1px}

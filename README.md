@@ -41,9 +41,9 @@ Take it out by using the item, pressing F9 or typing `/gameboy`. You need the it
 
 | Action | Keyboard | Controller |
 | --- | --- | --- |
-| Pick a game | Arrows | D-pad |
+| Pick a game | Arrows or mouse wheel | D-pad |
 | Switch shelf (SLOP / retro) | Up, Down | D-pad |
-| Start | Enter | X |
+| Start | Enter or left click | X |
 | Put it away | Backspace | B |
 | Leave a game | Hold ESC | Hold View |
 

@@ -72,8 +72,9 @@ local function noPause(ms) -- the ESC that left a game must not open the pause m
     end)
 end
 
-local function close(fromPage, sudden) -- sudden: a fall, a hit, a gun. No time for the pocket
+local function close(fromPage, sudden, why) -- sudden: a fall, a hit, a gun. No time for the pocket
     if not mode then return end
+    TriggerServerEvent('slop_gameboy:why', why or 'asked') -- the server console says why it went away
     if mode == 'play' then noPause(500) end
     mode = nil
     if LeaveStage then LeaveStage() end
@@ -91,7 +92,9 @@ end
 
 -- ---------------------------------------------------------------- while it is out
 -- attack, aim, weapon wheel, cover, reload, melee, sprint, jump; the arrows and Enter belong to the console
-local OFF = { 24, 25, 37, 44, 45, 140, 141, 142, 143, 257, 263, 264, 21, 22, 27, 172, 173, 174, 175, 191, 201 }
+-- the wheel and the number keys too: the wheel also picks the next weapon in GTA, and a drawn weapon puts the console away
+local OFF = { 24, 25, 37, 44, 45, 140, 141, 142, 143, 257, 263, 264, 21, 22, 27, 172, 173, 174, 175, 191, 201,
+    14, 15, 16, 17, 99, 100, 157, 158, 159, 160, 161, 162, 163, 164, 165, 241, 242, 261, 262 }
 local PAD = { [187] = 'down', [188] = 'up', [189] = 'left', [190] = 'right', [201] = 'ok', [202] = 'close' } -- group 2, inside a game
 
 local function walkKeys(hidden)
@@ -99,9 +102,11 @@ local function walkKeys(hidden)
     if hidden then return end
     local keyboard = IsUsingKeyboard(0)
     local function hit(c) return IsControlJustPressed(0, c) or IsDisabledControlJustPressed(0, c) end
-    local key = hit(175) and 'right' or hit(174) and 'left' or hit(172) and 'up' or hit(173) and 'down'
+    -- the mouse: the wheel moves between games, a left click plays. GTA also reports the wheel as the up / down arrows, so it is asked first
+    local key = keyboard and (hit(241) and 'left' or hit(242) and 'right' or hit(24) and 'ok') or nil
+    key = key or hit(175) and 'right' or hit(174) and 'left' or hit(172) and 'up' or hit(173) and 'down'
         or hit(keyboard and 191 or 203) and 'ok' or hit(194) and 'close' -- Enter / X, Backspace / B
-    if key == 'close' then close() elseif key then bothTill = GetGameTimer() + Config.BothHands; hold(PlayerPedId()); SendNUIMessage({ action = 'pad', key = key, sure = true }) end
+    if key == 'close' then close(false, false, 'Backspace') elseif key then bothTill = GetGameTimer() + Config.BothHands; hold(PlayerPedId()); SendNUIMessage({ action = 'pad', key = key, sure = true }) end
 end
 
 local back
@@ -131,12 +136,16 @@ local function run()
     end)
     CreateThread(function()
         local health, moving = GetEntityHealth(PlayerPedId()), false
+        local seen = 0 -- fail-safe: one odd reading never puts it away, the same trouble has to be there twice
         while mode do
             local ped = PlayerPedId()
             local now = GetEntityHealth(ped)
-            if blocked(ped) or (Config.CloseOnDamage and now < health - 1) then close(false, true) break end
+            if Config.CloseOnDamage and now < health - 1 then close(false, true, 'hurt') break end -- a hit counts at once
             local armed = GetSelectedPedWeapon(ped) -- a drawn weapon wins
-            if mode == 'walk' and armed and armed ~= 0 and armed ~= joaat('WEAPON_UNARMED') and GetGameTimer() > handsFrom then close(false, true) break end
+            local drawn = mode == 'walk' and armed and armed ~= 0 and armed ~= joaat('WEAPON_UNARMED') and GetGameTimer() > handsFrom
+            local why = blocked(ped) or (drawn and 'weapon ' .. armed)
+            seen = why and seen + 1 or 0
+            if seen >= 2 then close(false, true, why) break end
             health = now
             hold(ped)
             local m = mode == 'walk' and GetEntitySpeed(ped) > 0.4 and not IsPedInAnyVehicle(ped, false)
@@ -162,10 +171,10 @@ RegisterNetEvent('slop_gameboy:open', function() -- the server said yes
 end)
 
 RegisterNetEvent('slop_gameboy:refused', function(why) if not GetInvokingResource() then notify(L(why)) end end)
-RegisterNetEvent('slop_gameboy:gone', function() if not GetInvokingResource() then close(false, true) end end) -- the item left the pocket
+RegisterNetEvent('slop_gameboy:gone', function() if not GetInvokingResource() then close(false, true, 'item gone') end end) -- the item left the pocket
 
 local function toggle()
-    if mode then return close() end
+    if mode then return close(false, false, 'key or item again') end
     if not ready or IsPauseMenuActive() or IsNuiFocused() or GetGameTimer() - asked < 700 then return end
     local why = blocked(PlayerPedId()) or (GetVehiclePedIsTryingToEnter(PlayerPedId()) ~= 0 and 'busy')
     if why then return notify(L(why)) end
@@ -206,7 +215,7 @@ if Config.View then
     end, false)
     TriggerEvent('chat:addSuggestion', '/' .. Config.View, L('view'))
 end
-RegisterCommand('gameboy_close', function() close(false, true); SetNuiFocus(false, false) end, false) -- F8, if a screen ever gets stuck
+RegisterCommand('gameboy_close', function() close(false, true, 'gameboy_close'); SetNuiFocus(false, false) end, false) -- F8, if a screen ever gets stuck
 
 -- the item: takes it out, and a second use puts it away. The inventory may still hold the mouse for a moment
 RegisterNetEvent('slop_gameboy:use', function()
@@ -266,7 +275,7 @@ if Config.Invite then
 end
 
 RegisterNUICallback('ready', function(_, cb) ready = true; cb('ok') end)
-RegisterNUICallback('closed', function(_, cb) cb('ok'); close(true) end)
+RegisterNUICallback('closed', function(_, cb) cb('ok'); close(true, false, 'the screen') end)
 RegisterNUICallback('playing', function(data, cb)
     cb('ok')
     if not mode then return end
@@ -288,7 +297,7 @@ end)
 RegisterNUICallback('centre', function(_, cb) if mode == 'play' then SetCursorLocation(0.5, 0.5) end cb('ok') end)
 
 exports('open', function() if not mode then toggle() end end)
-exports('close', function() close() end)
+exports('close', function() close(false, false, 'export from ' .. tostring(GetInvokingResource())) end)
 exports('isOpen', function() return mode ~= nil end)
 exports('isPlaying', function() return mode == 'play' end)
 

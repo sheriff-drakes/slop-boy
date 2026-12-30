@@ -127,8 +127,8 @@
   let site = '', siteT = 0;
   function paintSite(url) { // an https address or nothing
     try { const u = new URL(url); site = u.protocol === 'https:' ? u.href : ''; } catch { site = ''; }
-    const name = site && new URL(site).hostname; for (const id of ['site', 'wait-site', 'tip-site']) $(id).hidden = !site;
-    $('tip-site').textContent = $('wait-site').querySelector('b').textContent = name; $('site').title = name;
+    const name = site && new URL(site).hostname; for (const id of ['site', 'wait-site']) $(id).hidden = !site;
+    $('wait-site').querySelector('b').textContent = name; $('site').title = name;
   }
   function goSite() {
     if (!site) return; S.pick();

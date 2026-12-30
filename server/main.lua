@@ -19,6 +19,11 @@ local function mark(src, on)
     if not on then EndShow(src) end
 end
 
+-- one line per putting away, so a console that closes by itself can be traced
+RegisterNetEvent('slop_gameboy:why', function(why)
+    if type(why) == 'string' then print(('[slop_gameboy] put away (%s): %s'):format(GetPlayerName(source) or '?', why:sub(1, 80):gsub('[^%w%s%-_:%.]', ''))) end
+end)
+
 RegisterNetEvent('slop_gameboy:hold', function(on)
     local src = source
     if on ~= true then return mark(src, false) end
