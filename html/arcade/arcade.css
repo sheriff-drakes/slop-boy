@@ -1,0 +1,40 @@
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2) format('woff2');font-weight:300 700}
+@font-face{font-family:Mono1;src:url(../fonts/rubik-mono.woff2) format('woff2')}
+/* everything is sized by the height of the picture, so 720p and 1440p look the same */
+:root{--h:min(100vh,58vw);--lime:#d8f244;--ink:#120b1a;--text:#f3ecfa;--muted:#b9abc9;--sun:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0710;color:var(--text);font:500 calc(var(--h)*.022)/1.35 Fredoka,sans-serif;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit;border:0;background:none;outline:none}
+main{height:100%;display:flex;align-items:center;justify-content:center;gap:calc(var(--h)*.03)}
+#tube{position:relative;height:calc(var(--h)*.95);width:calc(var(--h)*.95*4/3);border-radius:calc(var(--h)*.018);overflow:hidden;background:#0d1017}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+#card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--h)*.018);text-align:center;padding-bottom:calc(var(--h)*.03);background:#0d1017b8}
+#card.start{background:linear-gradient(#0d1017a6 60%,#0d101759)}
+#card[hidden],[hidden]{display:none!important}
+#head{font-size:calc(var(--h)*.085);line-height:1;font-weight:700}
+#points{font:400 calc(var(--h)*.1)/1 Mono1;color:var(--lime);direction:ltr}
+#text{font-size:calc(var(--h)*.03);color:#e6dcf0;max-width:80%}
+#who{display:flex;flex-direction:column;align-items:center;gap:calc(var(--h)*.012);font-size:calc(var(--h)*.03);font-weight:600}
+#nick{width:calc(var(--h)*.5);height:calc(var(--h)*.085);text-align:center;font-size:calc(var(--h)*.045);font-weight:700;border-radius:calc(var(--h)*.014);background:#ffffff1f;box-shadow:inset 0 0 0 calc(var(--h)*.004) var(--sun);user-select:text;-webkit-user-select:text}
+#start{display:flex;align-items:center;gap:calc(var(--h)*.016);height:calc(var(--h)*.08);padding:0 calc(var(--h)*.03);border-radius:calc(var(--h)*.016);background:var(--lime);color:var(--ink);font-size:calc(var(--h)*.036);font-weight:700;cursor:pointer}
+#start:hover{background:#e6fb62}
+kbd{font:400 calc(var(--h)*.017)/1 Mono1;padding:calc(var(--h)*.008) calc(var(--h)*.01) calc(var(--h)*.006);border-radius:calc(var(--h)*.007);background:#ffffff26;direction:ltr}
+kbd.ar,kbd.word{font:700 calc(var(--h)*.024)/1 Fredoka,sans-serif;padding:calc(var(--h)*.004) calc(var(--h)*.009)}
+#start kbd{background:#120b1a26}
+#keys{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--h)*.012) calc(var(--h)*.03);margin-top:calc(var(--h)*.012);font-size:calc(var(--h)*.024)}
+#keys li{display:flex;align-items:center;gap:calc(var(--h)*.008)}
+aside{width:calc(var(--h)*.41);height:calc(var(--h)*.95);display:flex;flex-direction:column;padding:calc(var(--h)*.026);border-radius:calc(var(--h)*.018);background:#1d1329}
+h2{font-size:calc(var(--h)*.034);font-weight:700;line-height:1.1;margin-bottom:calc(var(--h)*.018)}
+#top{list-style:none;flex:1}
+#top li{display:flex;align-items:center;gap:calc(var(--h)*.012);height:calc(var(--h)*.062);padding:0 calc(var(--h)*.012);border-radius:calc(var(--h)*.01);font-size:calc(var(--h)*.026);font-weight:600}
+#top li i{width:1.5em;font:400 .78em Mono1;color:var(--muted);direction:ltr;text-align:center}
+#top li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#top li em{font:400 .82em Mono1;direction:ltr}
+#top li:first-child i,#top li:first-child em{color:var(--sun)}
+#top li.free{color:#ffffff40}#top li.free i{color:#ffffff40}
+#top li.me{background:#d8f24426}
+#top li.new{background:var(--lime);color:var(--ink)}#top li.new i,#top li.new em{color:var(--ink)}
+#mine{font-size:calc(var(--h)*.024);color:var(--muted);min-height:1.4em;margin:calc(var(--h)*.014) 0}
+#music{display:flex;align-items:center;gap:calc(var(--h)*.01);height:calc(var(--h)*.058);padding:0 calc(var(--h)*.016);border-radius:calc(var(--h)*.012);background:#ffffff17;font-size:calc(var(--h)*.024);font-weight:600;cursor:pointer}
+#music:hover{background:#ffffff2b}#music kbd{margin-inline-start:auto}
+#music svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

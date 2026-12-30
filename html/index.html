@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>SLOP BOY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="hidden">
+<div id="dim"></div>
+
+<main id="stage" aria-label="SLOP BOY">
+  <div id="cart"><img src="img/cart.webp" alt=""><i id="cart-label"></i></div>
+  <div id="device">
+    <img id="shell" src="img/device.webp" alt="">
+    <section id="screen" tabindex="-1">
+      <div id="boot">
+        <img src="img/mascot.webp" alt="">
+        <b><span class="wet">SLOP</span><span class="mono">BOY</span></b>
+        <button id="boot-sound" class="soundbtn"></button>
+      </div>
+      <div id="picker">
+        <div id="art"></div>
+        <div id="shade"></div>
+        <nav id="shelves"><button data-t="slop" tabindex="-1"></button><button data-t="retro" tabindex="-1"></button></nav>
+        <div id="info">
+          <h1 id="name"></h1>
+          <p id="line"></p>
+          <ul id="facts"></ul>
+        </div>
+        <button id="go"><svg viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z"/></svg><span data-t="play"></span></button>
+        <button id="mute" class="soundbtn"></button>
+        <div id="strip"><div id="row"></div></div>
+      </div>
+      <div id="loadin"></div>
+    </section>
+    <button class="hot" id="k-up" tabindex="-1" data-l="up"></button><button class="hot" id="k-down" tabindex="-1" data-l="down"></button>
+    <button class="hot" id="k-left" tabindex="-1"></button><button class="hot" id="k-right" tabindex="-1"></button>
+    <button class="hot round" id="k-a" tabindex="-1" data-l="play"></button><button class="hot round" id="k-b" tabindex="-1" data-l="close"></button>
+  </div>
+</main>
+<div id="tips"><b id="tip-site" dir="ltr" hidden></b><span id="tip-shelf"><kbd>&uarr;</kbd><kbd>&darr;</kbd><span data-t="shelf"></span></span><span><kbd>&larr;</kbd><kbd>&rarr;</kbd><span data-t="choose"></span></span><span><kbd>ENTER</kbd><span data-t="play"></span></span><span><kbd>BACKSPACE</kbd><span data-t="away"></span></span></div>
+<button id="putaway"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-t="close"></span></button>
+
+<section id="play" aria-hidden="true">
+  <header id="bar">
+    <button id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back"></span></button>
+    <span id="esc"><span data-t="hold"></span><kbd>ESC</kbd></span>
+    <strong id="title"></strong>
+    <button id="invite" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c.5-3.700 3-5.500 6.500-5.500s6 1.800 6.500 5.500M18.500 8v7M15 11.500h7"/></svg><span data-t="invite"></span></button>
+    <button id="golive" hidden aria-pressed="false"><i></i><span id="golive-text"></span><b id="golive-n"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-4 3.400-6 7-6s6.400 2 7 6"/></svg><em></em></b><b id="golive-s"><svg class="flame" viewBox="0 0 24 24"><path d="M12 2.500c.7 3.600 5.900 6 5.900 11.400A5.900 5.900 0 0 1 12 20.500a5.900 5.900 0 0 1-5.900-6.200c0-2.300 1.200-4 2.300-5.300.3 1.300.9 2.100 1.800 2.600C10 8.400 10.500 5 12 2.500z"/></svg><em></em></b></button>
+    <button id="site" hidden><span data-t="site"></span><svg viewBox="0 0 24 24"><path d="M10 5H6a1.500 1.500 0 0 0-1.500 1.500v11.500A1.500 1.500 0 0 0 6 19.500h11.500a1.500 1.500 0 0 0 1.500-1.500v-4M14 4.500h5.500V10M19 5l-8 8"/></svg></button>
+    <label id="vol"><button id="volbtn" data-l="mute"></button><input id="volume" type="range" min="0" max="100" step="1" data-l="volume"></label>
+    <button id="reload"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg><span data-t="reload"></span></button>
+    <button id="quit"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-t="close"></span></button>
+  </header>
+  <div id="frame">
+    <div id="wait"><i id="wait-art"></i><b id="wait-name"></b><span id="wait-bar"><i></i></span><p id="wait-text"></p><button id="wait-site" hidden><span data-t="siteAll"></span><b dir="ltr"></b><svg viewBox="0 0 24 24"><path d="M10 5H6a1.500 1.500 0 0 0-1.500 1.500v11.500A1.500 1.500 0 0 0 6 19.500h11.500a1.500 1.500 0 0 0 1.500-1.500v-4M14 4.500h5.500V10M19 5l-8 8"/></svg></button>
+      <div id="wait-fail"><button id="again" data-t="again"></button><button id="giveup" data-t="back"></button></div></div>
+  </div>
+  <aside id="drop" aria-hidden="true">
+    <header><strong data-t="dropTitle"></strong><button id="drop-x" data-l="dropClose"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <form id="drop-code"><p data-t="dropCode"></p><input id="code" maxlength="12" autocomplete="off" spellcheck="false" dir="ltr"></form>
+    <div id="near"></div>
+  </aside>
+  <p id="live-note" role="status"></p>
+  <div id="hold"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle class="run" cx="20" cy="20" r="16"/></svg><span data-t="holding"></span></div>
+</section>
+<div id="call" role="status"><i id="call-art"></i><span><b id="call-who"></b><em id="call-game"></em></span><button id="call-go"><kbd id="call-key"></kbd><span data-t="join"></span></button><i id="call-time"></i></div>
+<div id="record" role="status"><i></i><span><b></b><em></em><u></u></span></div>
+<div id="show" aria-hidden="true"><div id="show-in">
+  <header><i></i><b id="show-who"></b><span id="show-beat"></span></header>
+  <div id="show-word"></div>
+  <div id="show-dots"><i></i><i></i><i></i><i></i></div>
+  <div id="show-next"></div>
+  <footer><span id="show-key"><kbd></kbd><span></span></span><span id="show-vs"></span><b id="show-score"><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 3.600 5.900 6 5.900 11.400A5.900 5.900 0 0 1 12 20.500a5.900 5.900 0 0 1-5.900-6.200c0-2.300 1.200-4 2.300-5.300.3 1.300.9 2.100 1.800 2.600C10 8.400 10.500 5 12 2.500z"/></svg><em></em></b></footer>
+</div></div>
+<script src="i18n.js"></script>
+<script src="games.js"></script>
+<script src="bridge.js"></script>
+<script src="show.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

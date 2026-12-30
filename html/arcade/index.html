@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>SLOP BOY arcade</title>
+<link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+<main>
+  <div id="tube">
+    <canvas id="c" width="640" height="480"></canvas>
+    <section id="card" hidden>
+      <h1 id="head"></h1>
+      <b id="points" hidden></b>
+      <p id="text"></p>
+      <form id="who" hidden><label for="nick"></label><input id="nick" maxlength="12" autocomplete="off" spellcheck="false" dir="auto"></form>
+      <button id="start"><span></span><kbd>ENTER</kbd></button>
+      <ul id="keys"></ul>
+    </section>
+  </div>
+  <aside>
+    <h2></h2>
+    <ol id="top"></ol>
+    <p id="mine"></p>
+    <button id="music"><svg viewBox="0 0 24 24"><path d="M9 18V5.500l10-2V16M9 18a2.700 2.700 0 1 1-5.400 0A2.700 2.700 0 0 1 9 18zM19 16a2.700 2.700 0 1 1-5.400 0A2.700 2.700 0 0 1 19 16z"/></svg><span></span><kbd>M</kbd></button>
+  </aside>
+</main>
+<script src="font.js"></script>
+<script src="engine.js"></script>
+<script src="philip.js"></script>
+<script src="stack.js"></script>
+<script src="dog.js"></script>
+<script src="jail.js"></script>
+<script>Arcade.boot();</script>
+</body>
+</html>
